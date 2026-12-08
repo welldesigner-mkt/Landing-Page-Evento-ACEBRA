@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #ffffff;
+    color: #032219;
+    scrollbar-width: thin;
+    scrollbar-color: #00b140 #032219;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  button,
+  input,
+  select,
+  textarea,
+  .font-display {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* Custom scrollbar matching NuvemUP pattern in ACEBRA emerald palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #032219;
+}
+::-webkit-scrollbar-thumb {
+  background: #00b140;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #fdb913;
+}
+
+/* NuvemUP 0.5s hover arrow-reveal button pattern */
+.nuvem-btn {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.nuvem-btn .nuvem-btn-arrow {
+  display: inline-flex;
+  width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transform: scale(0);
+  overflow: hidden;
+  transition:
+    width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease,
+    margin-left 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nuvem-btn:hover .nuvem-btn-arrow,
+.nuvem-btn:focus-visible .nuvem-btn-arrow {
+  width: 20px;
+  opacity: 1;
+  margin-left: 6px;
+  transform: scale(1);
+}
+
+/* NuvemUP card & FAQ micro-interactions */
+.acebra-module-card {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.5s ease;
+}
+
+.acebra-module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -12px rgba(0, 91, 65, 0.14);
+  border-color: rgba(0, 177, 64, 0.32);
+}
+
+.acebra-module-icon {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+.acebra-module-card:hover .acebra-module-icon {
+  transform: rotate(-4deg) scale(1.06);
+  background-color: #005b41;
+  color: #ffffff;
+}
+
+.acebra-faq-item {
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease;
+}
+
+.acebra-faq-item:hover {
+  transform: scale(1.012);
+}
+
+.acebra-pricing-card {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s ease;
+}
+
+.acebra-pricing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 60px -16px rgba(0, 91, 65, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nuvem-btn,
+  .nuvem-btn .nuvem-btn-arrow,
+  .acebra-module-card,
+  .acebra-module-icon,
+  .acebra-faq-item,
+  .acebra-pricing-card {
+    transition: none;
+  }
+}
